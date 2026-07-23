@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLYND — match first, meet the mystery</title>
+<style>
+  :root{
+    --ink:#0b0713;
+    --veil:#120a24;
+    --plum:#2a1550;
+    --glow:#c9a4ff;
+    --hot:#ff5ea8;
+    --amber:#ffd27a;
+    --mist:rgba(201,164,255,.55);
+    --paper:#f3ecff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"Georgia","Times New Roman",serif;
+    background:
+      radial-gradient(120% 90% at 20% -10%, #3a1c6b 0%, transparent 55%),
+      radial-gradient(120% 90% at 90% 10%, #5a1c4e 0%, transparent 50%),
+      var(--ink);
+    color:var(--paper);
+    display:flex;align-items:center;justify-content:center;
+    min-height:100vh;padding:28px;overflow-x:hidden;
+  }
+  .phone{
+    width:390px;max-width:100%;
+    background:linear-gradient(180deg,var(--veil),#0d0619 90%);
+    border:1px solid rgba(201,164,255,.22);
+    border-radius:40px;
+    padding:30px 26px 34px;
+    box-shadow:0 40px 120px rgba(90,28,110,.55), inset 0 1px 0 rgba(255,255,255,.06);
+    position:relative;overflow:hidden;
+  }
+  .phone::before{
+    content:"";position:absolute;inset:-40% -30% auto -30%;height:70%;
+    background:radial-gradient(closest-side,var(--mist),transparent 70%);
+    opacity:.28;filter:blur(20px);pointer-events:none;
+  }
+  .brandrow{display:flex;align-items:center;justify-content:space-between;position:relative}
+  .wordmark{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-weight:800;letter-spacing:.42em;font-size:20px;
+    text-transform:uppercase;
+    background:linear-gradient(90deg,var(--glow),var(--hot));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    padding-left:.42em;
+  }
+  .status{font-family:Arial,sans-serif;font-size:10px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--mist)}
+  .status b{color:var(--amber)}
+
+  .pitch{
+    margin:34px 2px 8px;font-size:29px;line-height:1.18;font-weight:400;
+    letter-spacing:.2px;
+  }
+  .pitch em{
+    font-style:normal;
+    background:linear-gradient(90deg,var(--amber),var(--hot));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .sub{margin:12px 4px 0;font-family:Arial,sans-serif;font-size:12.5px;
+    letter-spacing:.02em;color:var(--mist);line-height:1.5}
+
+  .card{
+    margin:26px 0 10px;padding:26px 22px;border-radius:26px;
+    background:linear-gradient(160deg,rgba(42,21,80,.9),rgba(20,10,36,.9));
+    border:1px solid rgba(201,164,255,.18);
+    position:relative;overflow:hidden;
+    text-align:center;
+  }
+  .veilwrap{position:relative;width:132px;height:132px;margin:6px auto 4px}
+  .silhouette{
+    position:absolute;inset:0;border-radius:50%;
+    background:radial-gradient(circle at 50% 34%, #4a2a7a 0 40%, #2a1550 70%);
+    display:flex;align-items:flex-end;justify-content:center;
+  }
+  .silhouette::after{
+    content:"?";font-size:64px;font-weight:700;color:var(--glow);
+    opacity:.85;transform:translateY(-30px);
+    font-family:"Helvetica Neue",Arial,sans-serif;
+  }
+  .fog{
+    position:absolute;inset:-6px;border-radius:50%;
+    backdrop-filter:blur(9px);
+    background:
+      radial-gradient(60% 60% at 30% 30%, rgba(255,94,168,.28), transparent 60%),
+      radial-gradient(60% 60% at 75% 70%, rgba(201,164,255,.34), transparent 60%),
+      rgba(18,10,36,.36);
+    border:1px solid rgba(255,255,255,.08);
+    transition:opacity .7s ease, backdrop-filter .7s ease;
+  }
+  .veilwrap.lift .fog{opacity:0;backdrop-filter:blur(0)}
+  .matchname{
+    margin-top:14px;font-size:20px;letter-spacing:.5px;
+  }
+  .matchmeta{font-family:Arial,sans-serif;font-size:11px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--mist);margin-top:4px}
+  .trait{
+    display:inline-block;margin:12px 4px 2px;padding:7px 13px;border-radius:20px;
+    font-family:Arial,sans-serif;font-size:11px;letter-spacing:.05em;
+    background:rgba(201,164,255,.1);border:1px solid rgba(201,164,255,.22);
+    color:var(--paper);
+  }
+
+  .hint{font-family:Arial,sans-serif;font-size:11px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--mist);margin:18px 0 12px;text-align:center}
+
+  .reveal{
+    width:100%;border:none;cursor:pointer;
+    font-family:"Helvetica Neue",Arial,sans-serif;font-weight:700;
+    font-size:14px;letter-spacing:.22em;text-transform:uppercase;
+    color:#1a0a24;padding:17px;border-radius:20px;
+    background:linear-gradient(90deg,var(--amber),var(--hot) 60%,var(--glow));
+    box-shadow:0 12px 40px rgba(255,94,168,.35);
+    transition:transform .15s ease, filter .15s ease;
+  }
+  .reveal:hover{transform:translateY(-2px);filter:brightness(1.06)}
+  .reveal:active{transform:translateY(0)}
+  .foot{margin-top:16px;text-align:center;font-family:Arial,sans-serif;
+    font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(201,164,255,.4)}
+</style>
+</head>
+<body>
+  <main class="phone">
+    <div class="brandrow">
+      <span class="wordmark">Blynd</span>
+      <span class="status">it's a <b>match</b></span>
+    </div>
+
+    <h1 class="pitch">Match first.<br><em>Meet the mystery</em> later.</h1>
+    <p class="sub">You matched on who they <i>are</i> — not how they look. No photo. No name. Just a person, waiting behind the veil.</p>
+
+    <section class="card">
+      <div class="veilwrap" id="veil">
+        <div class="silhouette"></div>
+        <div class="fog"></div>
+      </div>
+      <div class="matchname" id="name">? ? ? ? ?</div>
+      <div class="matchmeta" id="meta">28 · 4 miles away · voice-only for 3 days</div>
+      <div>
+        <span class="trait">deadpan humor</span>
+        <span class="trait">night owl</span>
+        <span class="trait">reads two books at once</span>
+      </div>
+    </section>
+
+    <p class="hint" id="hint">Talk first — the veil lifts a little each day</p>
+    <button class="reveal" id="btn">Peek behind the veil</button>
+
+    <p class="foot">Blynd · chemistry before appearance</p>
+  </main>
+
+<script>
+  const btn = document.getElementById('btn');
+  const veil = document.getElementById('veil');
+  const name = document.getElementById('name');
+  const meta = document.getElementById('meta');
+  const hint = document.getElementById('hint');
+  let lifted = false;
+
+  btn.addEventListener('click', () => {
+    lifted = !lifted;
+    if (lifted) {
+      veil.classList.add('lift');
+      name.textContent = 'Sam';
+      meta.textContent = 'the veil is lifting — say hello';
+      hint.textContent = 'You earned this reveal by actually talking';
+      btn.textContent = 'Lower the veil';
+    } else {
+      veil.classList.remove('lift');
+      name.textContent = '? ? ? ? ?';
+      meta.textContent = '28 · 4 miles away · voice-only for 3 days';
+      hint.textContent = 'Talk first — the veil lifts a little each day';
+      btn.textContent = 'Peek behind the veil';
+    }
+  });
+</script>
+</body>
+</html>
